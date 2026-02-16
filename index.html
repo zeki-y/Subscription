@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>サブスク管理</title>
+    <meta name="description" content="サブスクリプションサービスの支出を管理するアプリ">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view active">
+            <header class="app-header">
+                <h1>ダッシュボード</h1>
+            </header>
+            <div class="content-container">
+                <div class="summary-card total-monthly">
+                    <h2>月額合計</h2>
+                    <p class="amount" id="total-monthly-amount">¥0</p>
+                </div>
+                <div class="summary-card total-yearly">
+                    <h2>年間合計</h2>
+                    <p class="amount" id="total-yearly-amount">¥0</p>
+                </div>
+
+                <div class="chart-container card">
+                    <h3>カテゴリ別支出</h3>
+                    <canvas id="category-chart"></canvas>
+                </div>
+
+                <div class="upcoming-renewals">
+                    <h3>近日更新予定</h3>
+                    <ul id="upcoming-list" class="simple-list">
+                        <!-- Items will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- List View -->
+        <section id="list-view" class="view">
+            <header class="app-header">
+                <h1>サブスク一覧</h1>
+                <button id="add-btn-header" class="icon-btn" aria-label="追加">+</button>
+            </header>
+            <div class="content-container" id="subscription-list">
+                <!-- Cards will be injected here -->
+            </div>
+        </section>
+
+        <!-- Add/Edit Form View (Modal-like) -->
+        <section id="form-view" class="view hidden">
+            <header class="app-header">
+                <button id="cancel-btn" class="text-btn">キャンセル</button>
+                <h1 id="form-title">新規登録</h1>
+                <div style="width: 40px;"></div> <!-- Spacer -->
+            </header>
+            <div class="content-container">
+                <form id="sub-form">
+                    <input type="hidden" id="edit-id">
+
+                    <div class="form-group">
+                        <label for="service-name">サービス名 (必須)</label>
+                        <input type="text" id="service-name" required placeholder="例: Netflix">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">カテゴリ</label>
+                        <select id="category">
+                            <option value="動画">動画</option>
+                            <option value="音楽">音楽</option>
+                            <option value="ソフトウェア">ソフトウェア</option>
+                            <option value="生活">生活</option>
+                            <option value="その他" selected>その他</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">金額 (必須)</label>
+                        <input type="number" id="price" required placeholder="0" inputmode="numeric">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cycle">支払い周期</label>
+                        <select id="cycle">
+                            <option value="monthly">月額</option>
+                            <option value="yearly">年額</option>
+                            <option value="weekly">週額</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monthly-cost">月額換算 (自動計算)</label>
+                        <input type="number" id="monthly-cost" placeholder="0" inputmode="numeric">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="first-payment">初回支払日 / 更新日</label>
+                        <input type="date" id="first-payment" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="free-trial-end">無料期間終了日 (任意)</label>
+                        <input type="date" id="free-trial-end">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memo">メモ</label>
+                        <textarea id="memo" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="notify-toggle" checked>
+                            通知を有効にする
+                        </label>
+                    </div>
+
+                    <button type="button" id="save-btn-bottom" class="primary-btn-large">保存する</button>
+
+                    <button type="button" id="delete-btn" class="danger-btn hidden">削除</button>
+                    <!-- Spacer for bottom nav if visible, though we might hide it -->
+                    <div style="height: 60px;"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="dashboard-view">
+                <span class="icon">📊</span>
+                <span class="label">ホーム</span>
+            </button>
+            <button class="nav-item center-fab" id="fab-add">
+                <span class="icon">+</span>
+            </button>
+            <button class="nav-item" data-target="list-view">
+                <span class="icon">📑</span>
+                <span class="label">一覧</span>
+            </button>
+        </nav>
+    </div>
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,368 @@
+:root {
+    --primary-color: #4A90E2;
+    --primary-dark: #357ABD;
+    --accent-color: #FF9F43;
+    --bg-color: #F8F9FA;
+    --card-bg: #FFFFFF;
+    --text-main: #333333;
+    --text-muted: #888888;
+    --border-color: #E0E0E0;
+    --danger-color: #FF5252;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --nav-height: 60px;
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #121212;
+        --card-bg: #1E1E1E;
+        --text-main: #E0E0E0;
+        --text-muted: #A0A0A0;
+        --border-color: #2C2C2C;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow: hidden;
+    /* Prevent body scroll, handle in views */
+    height: 100vh;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.view {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: calc(var(--nav-height) + var(--safe-area-bottom) + 20px);
+    display: none;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.app-header {
+    padding: 1rem;
+    background-color: var(--card-bg);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.app-header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.content-container {
+    padding: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Cards */
+.summary-card {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.total-yearly {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.amount {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Subscription List */
+.sub-card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.sub-card:active {
+    transform: scale(0.98);
+}
+
+.sub-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.sub-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.sub-price {
+    text-align: right;
+}
+
+.price-val {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.cycle-val {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-main);
+}
+
+/* Buttons */
+.text-btn {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.text-btn.primary {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.danger-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: rgba(255, 82, 82, 0.1);
+    color: var(--danger-color);
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--nav-height) + var(--safe-area-bottom));
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    /* Vertically center items */
+    justify-content: space-around;
+    padding-bottom: var(--safe-area-bottom);
+    z-index: 100;
+}
+
+.nav-item {
+    flex: 1;
+    border: none;
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.nav-item .icon {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+.center-fab {
+    background-color: var(--primary-color);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 4px 10px rgba(74, 144, 226, 0.4);
+    transform: translateY(-20px);
+    /* Lift it up */
+    display: flex;
+    /* Flex required here to override nav-item defaults if needed */
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex: 0 0 50px;
+    /* Don't grow/shrink */
+}
+
+.center-fab .icon {
+    font-size: 2rem;
+    margin: 0;
+    margin-bottom: 4px;
+    /* Slight optical adjustment */
+}
+
+/* Upcoming list */
+.upcoming-renewals {
+    margin-top: 1.5rem;
+}
+
+.simple-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.simple-list li:last-child {
+    border-bottom: none;
+}
+
+.date-highlight {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+.view.hidden {
+    display: none !important;
+}
+
+/* Large Primary Button */
+.primary-btn-large {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.primary-btn-large:active {
+    transform: scale(0.98);
+}
+
+/* Hide Bottom Nav when Form is Open */
+body.form-open .bottom-nav {
+    display: none;
+}
+
+body.form-open .view {
+    padding-bottom: 20px;
+    /* Reset padding since nav is gone */
+}

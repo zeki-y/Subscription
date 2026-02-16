@@ -1,0 +1,20 @@
+{
+  "name": "サブスク管理",
+  "short_name": "サブスク管理",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F9FA",
+  "theme_color": "#4A90E2",
+  "icons": [
+    {
+      "src": "https://placehold.co/192x192/4A90E2/FFFFFF?text=%EF%BF%A5",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://placehold.co/512x512/4A90E2/FFFFFF?text=%EF%BF%A5",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
